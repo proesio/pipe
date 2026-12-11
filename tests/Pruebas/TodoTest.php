@@ -8,7 +8,7 @@
  * @author    Juan Felipe Valencia Murillo  <juanfe0245@gmail.com>
  * @copyright 2018 - presente  Juan Felipe Valencia Murillo
  * @license   https://opensource.org/licenses/MIT  MIT License
- * @version   GIT:  8.0.0
+ * @version   GIT:  8.1.0
  * @link      https://pipe.proes.io
  * @since     Fecha inicio de creación del proyecto  2018-09-13
  */
@@ -331,13 +331,21 @@ class TodoTest extends TestCase
     {
         Configuracion::inicializar($this->configGlobal, $this->conexion, true);
 
+        $sqlEsperado = match ($this->conexion) {
+            'mysql' => 'select `id`,`numero` from `telefonos`',
+            'pgsql' => 'select "id","numero" from "telefonos"',
+            'sqlite' => 'select "id","numero" from "telefonos"',
+            'sqlsrv' => 'select [id],[numero] from [telefonos]',
+            default => ''
+        };
+
         // Prueba de constructor de consulta.
 
         $this->generarRegistros();
 
         $sql = PIPE::tabla('telefonos')->todo(['id', 'numero'], PIPE::SQL);
 
-        $this->assertEquals('select id,numero from telefonos', $sql);
+        $this->assertEquals($sqlEsperado, $sql);
 
         // Prueba de modelo.
 
@@ -345,7 +353,7 @@ class TodoTest extends TestCase
 
         $sql = Telefono::todo(['id', 'numero'], PIPE::SQL);
 
-        $this->assertEquals('select id,numero from telefonos', $sql);
+        $this->assertEquals($sqlEsperado, $sql);
     }
 
     private function generarRegistros()

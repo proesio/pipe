@@ -8,7 +8,7 @@
  * @author    Juan Felipe Valencia Murillo  <juanfe0245@gmail.com>
  * @copyright 2018 - presente  Juan Felipe Valencia Murillo
  * @license   https://opensource.org/licenses/MIT  MIT License
- * @version   GIT:  8.0.0
+ * @version   GIT:  8.1.0
  * @link      https://pipe.proes.io
  * @since     Fecha inicio de creación del proyecto  2018-09-13
  */
@@ -46,16 +46,18 @@ class Archivo
 
         $rutas = [];
 
-        if (isset($config['RUTA_MODELOS'])) {
+        if (isset($config['RUTA_MODELOS']) && $config['RUTA_MODELOS']) {
             $rutas[] = $config['RUTA_MODELOS'];
         } else {
             foreach ($config as $valor) {
-                $rutas[] = $valor['RUTA_MODELOS'];
+                if (isset($valor['RUTA_MODELOS']) && $valor['RUTA_MODELOS']) {
+                    $rutas[] = $valor['RUTA_MODELOS'];
+                }
             }
         }
 
         foreach ($rutas as $ruta) {
-            if (!file_exists($ruta)) {
+            if (!is_dir($ruta)) {
                 Error::mostrar(
                     Mensaje::$mensajes['RUTA_MODELOS_NO_ENCONTRADA']
                         . ': ' . $ruta

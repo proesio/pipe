@@ -2,199 +2,206 @@
 
 Todos los cambios notables en este proyecto se documentarán en este archivo.
 
+## [v8.1.0](https://github.com/proesio/pipe/compare/v8.0.0...v8.1.0) - 2026-12-10
+
+- Implementación de delimitadores para escapar los identificadores de los motores de bases de datos.
+- Implementación de ordenamiento por posición ordinal en el método `_obtenerCamposTabla` de la clase `PIPE\ConstructorConsulta`.
+- Implementación que permite omitir la configuración `RUTA_MODELOS` en la clase `PIPE\Configuracion`.
+- Refactorización de método `insertar` de la clase `PIPE\ConstructorConsulta` para mejora de rendimiento.
+
 ## [v8.0.0](https://github.com/proesio/pipe/compare/v7.2.0...v8.0.0) - 2026-10-11
 
-- Implementación de soporte para <code>PHP</code> 8.3 o superior.
-- Implementación de método <code>transaccion</code> en la clase <code>PIPE\PIPE</code>.
-- Implementación de método <code>iniciarTransaccion</code> en la clase <code>PIPE\PIPE</code>.
-- Implementación de método <code>confirmar</code> en la clase <code>PIPE\PIPE</code>.
-- Implementación de método <code>revertir</code> en la clase <code>PIPE\PIPE</code>.
-- Implementación de método <code>oDonde</code>.
-- Implementación de método <code>dondeNo</code>.
-- Implementación de método <code>oDondeNo</code>.
-- Implementación de método <code>dondeEn</code>.
-- Implementación de método <code>oDondeEn</code>.
-- Implementación de método <code>dondeNoEn</code>.
-- Implementación de método <code>oDondeNoEn</code>.
-- Implementación de método <code>dondeEntre</code>.
-- Implementación de método <code>oDondeEntre</code>.
-- Implementación de método <code>dondeNoEntre</code>.
-- Implementación de método <code>oDondeNoEntre</code>.
-- Implementación de método <code>dondeNulo</code>.
-- Implementación de método <code>oDondeNulo</code>.
-- Implementación de método <code>dondeNoNulo</code>.
-- Implementación de método <code>oDondeNoNulo</code>.
-- Implementación de método <code>dondeColumna</code>.
-- Implementación de método <code>oDondeColumna</code>.
-- Implementación de método <code>dondeCrudo</code>.
-- Implementación de método <code>conexion</code> en la clase <code>PIPE\Modelo</code> y <code>PIPE\Migracion</code>.
-- Implementación de estandarización de formato de errores <code>SQL</code>.
+- Implementación de soporte para `PHP` 8.3 o superior.
+- Implementación de método `transaccion` en la clase `PIPE\PIPE`.
+- Implementación de método `iniciarTransaccion` en la clase `PIPE\PIPE`.
+- Implementación de método `confirmar` en la clase `PIPE\PIPE`.
+- Implementación de método `revertir` en la clase `PIPE\PIPE`.
+- Implementación de método `oDonde`.
+- Implementación de método `dondeNo`.
+- Implementación de método `oDondeNo`.
+- Implementación de método `dondeEn`.
+- Implementación de método `oDondeEn`.
+- Implementación de método `dondeNoEn`.
+- Implementación de método `oDondeNoEn`.
+- Implementación de método `dondeEntre`.
+- Implementación de método `oDondeEntre`.
+- Implementación de método `dondeNoEntre`.
+- Implementación de método `oDondeNoEntre`.
+- Implementación de método `dondeNulo`.
+- Implementación de método `oDondeNulo`.
+- Implementación de método `dondeNoNulo`.
+- Implementación de método `oDondeNoNulo`.
+- Implementación de método `dondeColumna`.
+- Implementación de método `oDondeColumna`.
+- Implementación de método `dondeCrudo`.
+- Implementación de método `conexion` en la clase `PIPE\Modelo` y `PIPE\Migracion`.
+- Implementación de estandarización de formato de errores `SQL`.
 - Implementación de soporte para múltiples conexiones a bases de datos de forma simultánea y dinámica.
 - Implementación de obtención de modelos establecidos al iniciar la configuración de todas las conexiones de forma simultánea.
-- Actualización de excepción <code>SQL</code> por <code>SQLExcepcion</code> y <code>ORM</code> por <code>ORMExcepcion</code>.
-- Refactorización de método <code>donde</code>, estructurando una nueva sintaxis condicional.
+- Actualización de excepción `SQL` por `SQLExcepcion` y `ORM` por `ORMExcepcion`.
+- Refactorización de método `donde`, estructurando una nueva sintaxis condicional.
 
 ## [v7.2.0](https://github.com/proesio/pipe/compare/v7.1.0...v7.2.0) - 2026-04-21
 
-- Implementación de método <code>valor</code> para obtener el valor de un campo seleccionado.
-- Implementación de traducción de palabras reservadas, <code>case</code> por <code>caso</code>, <code>when</code> por <code>cuando</code>, <code>then</code> por <code>entonces</code>, <code>else</code> por <code>sino</code> y <code>end</code> por <code>fin</code>.
+- Implementación de método `valor` para obtener el valor de un campo seleccionado.
+- Implementación de traducción de palabras reservadas, `case` por `caso`, `when` por `cuando`, `then` por `entonces`, `else` por `sino` y `end` por `fin`.
 
 ## [v7.1.0](https://github.com/proesio/pipe/compare/v7.0.0...v7.1.0) - 2026-03-30
 
-- Implementación de registro de actualización para el método <code>incrementar</code> y <code>decrementar</code> de la clase <code>PIPE\ConstructorConsulta</code>.
+- Implementación de registro de actualización para el método `incrementar` y `decrementar` de la clase `PIPE\ConstructorConsulta`.
 
 ## [v7.0.0](https://github.com/proesio/pipe/compare/v6.0.0...v7.0.0) - 2025-12-25
 
-- Implementación de soporte para <code>PHP</code> 8.2 o superior.
+- Implementación de soporte para `PHP` 8.2 o superior.
 - Implementación de migraciones.
-- Implementación de método <code>obtenerClave</code> para obtener los datos asignando una o varias claves personalizadas.
-- Implementación de método <code>extraer</code> para obtener el valor de una clave seleccionada.
-- Implementación de método <code>obtenerConexion</code> en la clase <code>PIPE\Modelo</code>.
-- Implementación de método <code>obtenerTabla</code> en la clase <code>PIPE\Modelo</code>.
-- Implementación de método <code>obtenerLlavePrimaria</code> en la clase <code>PIPE\Modelo</code>.
-- Implementación de método <code>obtenerRegistroTiempo</code> en la clase <code>PIPE\Modelo</code>.
-- Implementación de método <code>obtenerCreadoEn</code> en la clase <code>PIPE\Modelo</code>.
-- Implementación de método <code>obtenerActualizadoEn</code> en la clase <code>PIPE\Modelo</code>.
-- Implementación de método <code>obtenerEliminadoEn</code> en la clase <code>PIPE\Modelo</code>.
-- Implementación de método <code>obtenerEliminacionSuave</code> en la clase <code>PIPE\Modelo</code>.
-- Implementación de método <code>obtenerTieneUno</code> en la clase <code>PIPE\Modelo</code>.
-- Implementación de método <code>obtenerTieneMuchos</code> en la clase <code>PIPE\Modelo</code>.
-- Implementación de método <code>obtenerPerteneceAUno</code> en la clase <code>PIPE\Modelo</code>.
-- Implementación de método <code>obtenerPerteneceAMuchos</code> en la clase <code>PIPE\Modelo</code>.
-- Implementación de método <code>obtenerInsertables</code> en la clase <code>PIPE\Modelo</code>.
-- Implementación de método <code>obtenerActualizables</code> en la clase <code>PIPE\Modelo</code>.
-- Implementación de método <code>obtenerVisibles</code> en la clase <code>PIPE\Modelo</code>.
-- Implementación de método <code>obtenerOcultos</code> en la clase <code>PIPE\Modelo</code>.
-- Implementación de método <code>obtenerPropiedadesModelo</code> en la clase <code>PIPE\Modelo</code>.
+- Implementación de método `obtenerClave` para obtener los datos asignando una o varias claves personalizadas.
+- Implementación de método `extraer` para obtener el valor de una clave seleccionada.
+- Implementación de método `obtenerConexion` en la clase `PIPE\Modelo`.
+- Implementación de método `obtenerTabla` en la clase `PIPE\Modelo`.
+- Implementación de método `obtenerLlavePrimaria` en la clase `PIPE\Modelo`.
+- Implementación de método `obtenerRegistroTiempo` en la clase `PIPE\Modelo`.
+- Implementación de método `obtenerCreadoEn` en la clase `PIPE\Modelo`.
+- Implementación de método `obtenerActualizadoEn` en la clase `PIPE\Modelo`.
+- Implementación de método `obtenerEliminadoEn` en la clase `PIPE\Modelo`.
+- Implementación de método `obtenerEliminacionSuave` en la clase `PIPE\Modelo`.
+- Implementación de método `obtenerTieneUno` en la clase `PIPE\Modelo`.
+- Implementación de método `obtenerTieneMuchos` en la clase `PIPE\Modelo`.
+- Implementación de método `obtenerPerteneceAUno` en la clase `PIPE\Modelo`.
+- Implementación de método `obtenerPerteneceAMuchos` en la clase `PIPE\Modelo`.
+- Implementación de método `obtenerInsertables` en la clase `PIPE\Modelo`.
+- Implementación de método `obtenerActualizables` en la clase `PIPE\Modelo`.
+- Implementación de método `obtenerVisibles` en la clase `PIPE\Modelo`.
+- Implementación de método `obtenerOcultos` en la clase `PIPE\Modelo`.
+- Implementación de método `obtenerPropiedadesModelo` en la clase `PIPE\Modelo`.
 - Implementación de archivo CHANGELOG.md.
-- Actualización de espacio de nombre <code>PIPE\Clases</code> por <code>PIPE</code>.
-- Actualización de excepción <code>Exception</code> por <code>PIPE\Excepciones\ORM</code> en el método <code>inicializar</code> de la clase <code>PIPE\Configuracion</code>.
-- Actualización de palabra reservada <code>boolean</code> por <code>bool</code>.
-- Eliminación de método <code>_incluirArchivos</code> de la clase <code>PIPE\Configuracion</code>.
-- Solución de error al momento de asignar un valor nulo en el método <code>_obtenerParametrosActualizacion</code> de la clase <code>PIPE\ConstructorConsulta</code>.
+- Actualización de espacio de nombre `PIPE\Clases` por `PIPE`.
+- Actualización de excepción `Exception` por `PIPE\Excepciones\ORM` en el método `inicializar` de la clase `PIPE\Configuracion`.
+- Actualización de palabra reservada `boolean` por `bool`.
+- Eliminación de método `_incluirArchivos` de la clase `PIPE\Configuracion`.
+- Solución de error al momento de asignar un valor nulo en el método `_obtenerParametrosActualizacion` de la clase `PIPE\ConstructorConsulta`.
 
 ## [v6.0.0](https://github.com/proesio/pipe/compare/v5.1.6...v6.0.0) - 2025-07-17
 
-- Implementación de soporte para <code>PHP</code> 8.1 o superior.
+- Implementación de soporte para `PHP` 8.1 o superior.
 - Implementación de eliminación de registros de forma suave.
-- Implementación de método <code>restaurar</code> para habilitar los registros eliminados de forma suave.
-- Implementación de propiedad <code>BD_DATOS_DSN</code> en el método <code>inicializar</code> de la clase <code>PIPE\Clases\Configuracion</code>.
-- Implementación de importación de modelos por medio de la propiedad <code>RUTA_MODELOS</code> de la clase <code>PIPE\Clases\Configuracion</code> desde una carpeta en forma recursiva.
-- Envío de la clase <code>Encadenable</code> desde la carpeta <code>PIPE\Rasgos</code> hacia la carpeta <code>PIPE\Clases\Rasgos</code>.
-- Formateo de código para la clase <code>PIPE\Clases\Rasgos\Encadenable</code>.
-- Actualización de migraciones <code>SQL</code> para el entorno de pruebas.
+- Implementación de método `restaurar` para habilitar los registros eliminados de forma suave.
+- Implementación de propiedad `BD_DATOS_DSN` en el método `inicializar` de la clase `PIPE\Clases\Configuracion`.
+- Implementación de importación de modelos por medio de la propiedad `RUTA_MODELOS` de la clase `PIPE\Clases\Configuracion` desde una carpeta en forma recursiva.
+- Envío de la clase `Encadenable` desde la carpeta `PIPE\Rasgos` hacia la carpeta `PIPE\Clases\Rasgos`.
+- Formateo de código para la clase `PIPE\Clases\Rasgos\Encadenable`.
+- Actualización de migraciones `SQL` para el entorno de pruebas.
 
 ## [v5.1.6](https://github.com/proesio/pipe/compare/v5.1.4...v5.1.6) - 2024-02-28
 
-- Actualización de función <code>get_class_vars</code> por método <code>ReflectionClass::getProperties</code> en el método <code>obtenerPropiedadesClase</code> de la clase <code>PIPE\Clases\Modelo</code>.
+- Actualización de función `get_class_vars` por método `ReflectionClass::getProperties` en el método `obtenerPropiedadesClase` de la clase `PIPE\Clases\Modelo`.
 - Actualización de variables con nombre atributo por nombre propiedad.
 
 ## [v5.1.4](https://github.com/proesio/pipe/compare/v5.1.1...v5.1.4) - 2024-02-20
 
-- Implementación de atributo <code>AllowDynamicProperties</code> en la clase <code>PIPE\Clases\ConstructorConsulta</code>, <code>Modelos\Documento</code> y <code>Modelos\Telefono</code>.
-- Actualización de método deprecado <code>assertObjectHasAttribute</code> y <code>assertObjectNotHasAttribute</code> por <code>assertObjectHasProperty</code> y <code>assertObjectNotHasProperty</code> respectivamente en la nueva versión de PHPUnit. 
-- Actualización de propiedad <code>minimum-stability</code> con valor de dev a stable en el archivo <code>composer.json</code>.
+- Implementación de atributo `AllowDynamicProperties` en la clase `PIPE\Clases\ConstructorConsulta`, `Modelos\Documento` y `Modelos\Telefono`.
+- Actualización de método deprecado `assertObjectHasAttribute` y `assertObjectNotHasAttribute` por `assertObjectHasProperty` y `assertObjectNotHasProperty` respectivamente en la nueva versión de PHPUnit. 
+- Actualización de propiedad `minimum-stability` con valor de dev a stable en el archivo `composer.json`.
 
 ## [v5.1.1](https://github.com/proesio/pipe/compare/v5.1.0...v5.1.1) - 2023-07-03
 
-- Implementación de archivo <code>.gitattributes</code>.
+- Implementación de archivo `.gitattributes`.
 
 ## [v5.1.0](https://github.com/proesio/pipe/compare/v5.0.5...v5.1.0) - 2023-02-08
 
 - Implementación de mutadores de datos en la creación, edición y consulta general por medio del modelo.
-- Actualización de método <code>insertar</code>, mejorando algoritmo para la velocidad en la inserción de múltiples registros simultáneamente.
-- Actualización de método <code>existe</code>, mejorando algoritmo para la velocidad.
-- Actualización de método <code>noExiste</code>, mejorando algoritmo para la velocidad.
+- Actualización de método `insertar`, mejorando algoritmo para la velocidad en la inserción de múltiples registros simultáneamente.
+- Actualización de método `existe`, mejorando algoritmo para la velocidad.
+- Actualización de método `noExiste`, mejorando algoritmo para la velocidad.
 
 ## [v5.0.5](https://github.com/proesio/pipe/compare/v5.0.2...v5.0.5) - 2022-02-09
 
-- Implementación de archivo <code>config.prod.php</code> para base de configuración en el directorio de pruebas.
-- Actualización de nombre de parámetros en el método <code>limite</code> de la clase <code>ConstructorConsulta</code>.
-- Eliminación de instancia redundante del constructor de consultas en el método <code>destruir</code> de la clase <code>Modelo</code>.
+- Implementación de archivo `config.prod.php` para base de configuración en el directorio de pruebas.
+- Actualización de nombre de parámetros en el método `limite` de la clase `ConstructorConsulta`.
+- Eliminación de instancia redundante del constructor de consultas en el método `destruir` de la clase `Modelo`.
 
 ## [v5.0.2](https://github.com/proesio/pipe/compare/v5.0.0...v5.0.2) - 2021-11-22
 
-- Solución de error al momento de definir un alias con el método <code>alias</code> de la clase <code>ConstructorConsulta</code>.
-- Solución de error al momento de definir una llave primaria en el método <code>encontrar</code> y <code>ultimo</code> de la clase <code>ConstructorConsulta</code>.
+- Solución de error al momento de definir un alias con el método `alias` de la clase `ConstructorConsulta`.
+- Solución de error al momento de definir una llave primaria en el método `encontrar` y `ultimo` de la clase `ConstructorConsulta`.
 
 ## [v5.0.0](https://github.com/proesio/pipe/compare/v4.3.2...v5.0.0) - 2021-11-21
 
-- Implementación de <code>COMANDO_INICIAL</code>, <code>TIPO_RETORNO</code>, y <code>OPCIONES</code> en el método <code>inicializar</code> de la clase <code>Configuracion</code>.
-- Implementación de múltiples conexiones de bases de datos en el método <code>inicializar</code> de la clase <code>Configuracion</code>.
-- Implementación de definición de conexión predeterminada cuando se ha inicializado la configuración con múltiples conexiones en el método <code>inicializar</code> de la clase <code>Configuracion</code>.
-- Implementación de obtención del registro único cuando el arreglo contiene un solo elemento en los métodos <code>primero</code> y <code>ultimo</code> de la clase <code>ConstructorConsulta</code>.
-- Implementación de tipo de retorno <code>CLASE</code>.
-- Implementación de soporte de método límite para el controlador <code>sqlsrv</code>.
-- Implementación de definición de nombre de relación en las propiedades <code>tieneUno</code>, <code>tieneMuchos</code>, <code>perteneceAUno</code> y <code>perteneceAMuchos</code> en el modelo.
-- Implementación de método <code>relacionar</code> para cargar los datos relacionados a una instancia de un modelo.
-- Implementación de método <code>sentenciaNativa</code>.
-- Implementación de excepciones por medio de la clase <code>ORM</code>, <code>SQL</code> y <code>Exception</code>.
+- Implementación de `COMANDO_INICIAL`, `TIPO_RETORNO`, y `OPCIONES` en el método `inicializar` de la clase `Configuracion`.
+- Implementación de múltiples conexiones de bases de datos en el método `inicializar` de la clase `Configuracion`.
+- Implementación de definición de conexión predeterminada cuando se ha inicializado la configuración con múltiples conexiones en el método `inicializar` de la clase `Configuracion`.
+- Implementación de obtención del registro único cuando el arreglo contiene un solo elemento en los métodos `primero` y `ultimo` de la clase `ConstructorConsulta`.
+- Implementación de tipo de retorno `CLASE`.
+- Implementación de soporte de método límite para el controlador `sqlsrv`.
+- Implementación de definición de nombre de relación en las propiedades `tieneUno`, `tieneMuchos`, `perteneceAUno` y `perteneceAMuchos` en el modelo.
+- Implementación de método `relacionar` para cargar los datos relacionados a una instancia de un modelo.
+- Implementación de método `sentenciaNativa`.
+- Implementación de excepciones por medio de la clase `ORM`, `SQL` y `Exception`.
 - Implementación de mejora de rendimiendo al obtener una consulta SQL.
 - Implementación de pruebas con PHPUnit.
 - Implementación de estándares de codificación basados en PHP PEAR2.
-- Actualización de método <code>relaciones</code> para definición de datos relacionados antes de cargar el resultado de la consulta SQL.
-- Eliminación de <code>BD_CODIFICACION</code> en el método <code>inicializar</code> de la clase <code>Configuracion</code>.
-- Eliminación de validación <code>AMBIGUEDAD_DE_CAMPOS</code> en el método <code>obtenerDatosConsultaSQL</code> de la clase <code>ConstructorConsulta</code>.
-- Eliminación de método <code>convertirValorNumerico</code>, <code>convertirRegistrosTipo</code> y <code>tomar</code> de la clase <code>ConstructorConsulta</code>.
-- Eliminación de método <code>decodificarCadenaUTF8</code> del rasgo <code>Encadenable</code>.
-- Eliminación de mensaje <code>METODO_LIMITE_NO_SOPORTADO</code>.
-- Implementación de parámetro booleano para forzar el vaciado de tabla en el método <code>vaciar</code> de la clase <code>ConstructorConsulta</code>.
+- Actualización de método `relaciones` para definición de datos relacionados antes de cargar el resultado de la consulta SQL.
+- Eliminación de `BD_CODIFICACION` en el método `inicializar` de la clase `Configuracion`.
+- Eliminación de validación `AMBIGUEDAD_DE_CAMPOS` en el método `obtenerDatosConsultaSQL` de la clase `ConstructorConsulta`.
+- Eliminación de método `convertirValorNumerico`, `convertirRegistrosTipo` y `tomar` de la clase `ConstructorConsulta`.
+- Eliminación de método `decodificarCadenaUTF8` del rasgo `Encadenable`.
+- Eliminación de mensaje `METODO_LIMITE_NO_SOPORTADO`.
+- Implementación de parámetro booleano para forzar el vaciado de tabla en el método `vaciar` de la clase `ConstructorConsulta`.
 
 ## [v4.3.2](https://github.com/proesio/pipe/compare/v4.2.6...v4.3.2) - 2020-08-27
 
-- Implementación de múltiples inserciones por medio de una matriz de arreglos en el método <code>insertar()</code> y <code>crear()</code>.
+- Implementación de múltiples inserciones por medio de una matriz de arreglos en el método `insertar()` y `crear()`.
 - Validación de la existencia de la tabla especificada en la base de datos.
-- Solución de error al momento de convertir los datos a formato <code>JSON</code> cuando la consulta obtiene caracteres mal formados.
+- Solución de error al momento de convertir los datos a formato `JSON` cuando la consulta obtiene caracteres mal formados.
 
 ## [v4.2.6](https://github.com/proesio/pipe/compare/v4.2.3...v4.2.6) - 2020-08-24
 
-- Actualización de <code>require</code> a <code>require_once</code> en el archivo <code>pipe.php</code> y las clases <code>Archivo</code> y <code>Configuracion</code> para permitir múltiples instancias del ORM PIPE.
-- Actualización de métodos <code>agruparPor()</code>, <code>ordenarPor()</code>, <code>actualizar()</code>, <code>configurarRegistroTiempo()</code> y <code>validarCadenaIndependiente()</code> en la clase <code>ConstructorConsulta</code> y el rasgo (trait) <code>Encadenable</code> para mejora del rendimiento.
+- Actualización de `require` a `require_once` en el archivo `pipe.php` y las clases `Archivo` y `Configuracion` para permitir múltiples instancias del ORM PIPE.
+- Actualización de métodos `agruparPor()`, `ordenarPor()`, `actualizar()`, `configurarRegistroTiempo()` y `validarCadenaIndependiente()` en la clase `ConstructorConsulta` y el rasgo (trait) `Encadenable` para mejora del rendimiento.
 - Implementación de indentación de tabulado a 4 espacios en el código fuente.
 
 ## [v4.2.3](https://github.com/proesio/pipe/compare/v4.2.0...v4.2.3) - 2020-07-05
 
-- Implementación de rasgo (trait) <code>Encadenable</code> para reutilizar los métodos de encadenación.
-- Implementación de clase <code>Error</code> para manejar errores del ORM y SQL.
+- Implementación de rasgo (trait) `Encadenable` para reutilizar los métodos de encadenación.
+- Implementación de clase `Error` para manejar errores del ORM y SQL.
 - Traducción de errores SQL.
 
 ## [v4.2.0](https://github.com/proesio/pipe/compare/v4.1.2...v4.2.0) - 2020-05-13
 
-- Implementación del método <code>obtenerPDO()</code> en la clase <code>PIPE</code>.
+- Implementación del método `obtenerPDO()` en la clase `PIPE`.
 
 ## [v4.1.2](https://github.com/proesio/pipe/compare/v4.0.0...v4.1.2) - 2020-05-05
 
-- Implementación de propiedadad <code>$visibles</code> en la clase <code>ConstructorConsulta</code> para definir los campos que se mostrarán en la consulta SQL.
-- Eliminación de propiedades <code>_llavePrimaria37812_</code> y <code>_valor37812_</code> que se generaban en el método <code>encontrar()</code>.
-- Solución de error al momento de obtener parámetros de actualización no definidos en el método <code>obtenerParametrosActualizacion()</code> de la clase <code>ConstructorConsulta</code>.
+- Implementación de propiedadad `$visibles` en la clase `ConstructorConsulta` para definir los campos que se mostrarán en la consulta SQL.
+- Eliminación de propiedades `_llavePrimaria37812_` y `_valor37812_` que se generaban en el método `encontrar()`.
+- Solución de error al momento de obtener parámetros de actualización no definidos en el método `obtenerParametrosActualizacion()` de la clase `ConstructorConsulta`.
 
 ## [v4.0.0](https://github.com/proesio/pipe/compare/v3.1.3...v4.0.0) - 2020-04-28
 
-- Implementación del método <code>sentencia()</code> en la clase <code>PIPE.</code>
-- Implementación del método <code>tomar()</code> en la clase <code>ConstructorConsulta</code> como alternativa del método <code>limite()</code> para el controlador <code>sqlsrv</code>.
-- Implementación de propiedades <code>$insertables</code>, <code>$actualizables</code> y <code>$ocultos</code> en la clase <code>ConstructorConsulta</code> para la gestión en la manipulación de los datos.
-- Implementación de constante <code>SQL</code> en la clase <code>ConstructorConsulta</code> y <code>PIPE</code> para obtener la consulta generada.
-- Eliminación del método <code>instanciar()</code> debido a que se actualizó la forma de insertar, actualizar y eliminar.
-- Eliminación de soporte para oracle debido a que <code>PDO</code> no es compatible con algunas funciones respecto a los otros gestores de bases de datos.
+- Implementación del método `sentencia()` en la clase `PIPE.`
+- Implementación del método `tomar()` en la clase `ConstructorConsulta` como alternativa del método `limite()` para el controlador `sqlsrv`.
+- Implementación de propiedades `$insertables`, `$actualizables` y `$ocultos` en la clase `ConstructorConsulta` para la gestión en la manipulación de los datos.
+- Implementación de constante `SQL` en la clase `ConstructorConsulta` y `PIPE` para obtener la consulta generada.
+- Eliminación del método `instanciar()` debido a que se actualizó la forma de insertar, actualizar y eliminar.
+- Eliminación de soporte para oracle debido a que `PDO` no es compatible con algunas funciones respecto a los otros gestores de bases de datos.
 - Refactorización para optimización general.
 - Traducción de errores SQL.
 
 ## [v3.1.3](https://github.com/proesio/pipe/compare/v3.0.0...v3.1.3) - 2020-03-29
 
-- Implementación de propiedades <code>$creadoEn</code> y <code>$actualizadoEn</code> en la clase <code>ConstructorConsulta</code> para definir los campos del registro del tiempo.
-- Refactorización de la forma de retornar el nuevo objeto <code>PIPE</code> en los métodos para construir una consulta SQL.
-- Solución de error al concatenar <code>right join</code> y <code>left join</code> en los métodos <code>unirDerecha()</code> y <code>unirIzquierda()</code> de la clase <code>ConstructorConsulta</code>.
-- Solución de error al definir la tabla en el método <code>autenticar()</code> de la clase <code>ConstructorConsulta</code>.
+- Implementación de propiedades `$creadoEn` y `$actualizadoEn` en la clase `ConstructorConsulta` para definir los campos del registro del tiempo.
+- Refactorización de la forma de retornar el nuevo objeto `PIPE` en los métodos para construir una consulta SQL.
+- Solución de error al concatenar `right join` y `left join` en los métodos `unirDerecha()` y `unirIzquierda()` de la clase `ConstructorConsulta`.
+- Solución de error al definir la tabla en el método `autenticar()` de la clase `ConstructorConsulta`.
 
 ## [v3.0.0](https://github.com/proesio/pipe/compare/8275beb7cfbfc557186d943305728e491cffc548...v3.0.0) - 2020-03-23
 
-- Implementación de configuración global en el método estático <code>inicializar()</code> de la clase <code>Configuracion</code>.
-- Implementación de ubicación de modelos en directorio personalizado por medio de la constante <code>RUTA_MODELOS</code>.
-- Implementación de zona horaria global por medio de la constante <code>ZONA_HORARIA</code> quitando la configuración en el modelo.
-- Implementación de métodos <code>crear()</code>, <code>editar()</code> y <code>destruir()</code> en la clase <code>Modelo</code>.
-- Solución de error cuando la relación con el modelo no tiene datos en el método <code>asignarDatosModeloRelacion()</code> de la clase <code>ConstructorConsulta</code>.
-- Implementación de mensaje <code>RUTA_MODELOS_NO_ENCONTRADA</code>.
-- Optimización de métodos <code>remplazarPrimeraCadena()</code>, <code>remplazarCadenaIndependiente()</code> y <code>obtenerCamposConsultaSQL()</code>.
+- Implementación de configuración global en el método estático `inicializar()` de la clase `Configuracion`.
+- Implementación de ubicación de modelos en directorio personalizado por medio de la constante `RUTA_MODELOS`.
+- Implementación de zona horaria global por medio de la constante `ZONA_HORARIA` quitando la configuración en el modelo.
+- Implementación de métodos `crear()`, `editar()` y `destruir()` en la clase `Modelo`.
+- Solución de error cuando la relación con el modelo no tiene datos en el método `asignarDatosModeloRelacion()` de la clase `ConstructorConsulta`.
+- Implementación de mensaje `RUTA_MODELOS_NO_ENCONTRADA`.
+- Optimización de métodos `remplazarPrimeraCadena()`, `remplazarCadenaIndependiente()` y `obtenerCamposConsultaSQL()`.
 - Implementación de archivo README.md.
 - Implementación de archivo composer.json para permitir la descarga por medio de composer.
 

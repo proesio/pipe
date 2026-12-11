@@ -8,7 +8,7 @@
  * @author    Juan Felipe Valencia Murillo  <juanfe0245@gmail.com>
  * @copyright 2018 - presente  Juan Felipe Valencia Murillo
  * @license   https://opensource.org/licenses/MIT  MIT License
- * @version   GIT:  8.0.0
+ * @version   GIT:  8.1.0
  * @link      https://pipe.proes.io
  * @since     Fecha inicio de creación del proyecto  2018-09-13
  */
@@ -137,5 +137,20 @@ class MySQL
     public static function obtenerSentenciaExtraccionJSON($campo, $propiedades)
     {
         return $campo . '->>' . "'$." . implode('.', $propiedades) . "'";
+    }
+
+    /**
+     * Obtiene sentencia para la obtención de campos de la tabla.
+     *
+     * @param string $baseDatos baseDatos
+     * @param string $tabla     tabla
+     * 
+     * @return string
+     */
+    public static function obtenerSentenciaObtencionCampos($baseDatos, $tabla)
+    {
+        return "select column_name from information_schema.columns where
+                table_schema = '{$baseDatos}' and table_name = '{$tabla}'
+                order by ordinal_position";
     }
 }
