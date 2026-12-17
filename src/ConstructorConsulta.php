@@ -8,7 +8,7 @@
  * @author    Juan Felipe Valencia Murillo  <juanfe0245@gmail.com>
  * @copyright 2018 - presente  Juan Felipe Valencia Murillo
  * @license   https://opensource.org/licenses/MIT  MIT License
- * @version   GIT:  8.1.0
+ * @version   GIT:  8.2.0
  * @link      https://pipe.proes.io
  * @since     Fecha inicio de creación del proyecto  2018-09-13
  */
@@ -213,7 +213,7 @@ class ConstructorConsulta
      */
     public function alias($alias)
     {
-        $this->_alias = $this->_delimitarIdentificador($alias);
+        $this->_alias = $this->delimitarIdentificador($alias);
 
         return $this;
     }
@@ -300,16 +300,16 @@ class ConstructorConsulta
         $llaveForaneaPartes = explode('.', $llaveForanea);
         $llavePrimariaPartes = explode('.', $llavePrimaria);
 
-        $tablaUnion = $this->_delimitarIdentificador($tablaUnion);
+        $tablaUnion = $this->delimitarIdentificador($tablaUnion);
 
         $llaveForanea = (
-            $this->_delimitarIdentificador($llaveForaneaPartes[0])
-            . '.' . $this->_delimitarIdentificador($llaveForaneaPartes[1])
+            $this->delimitarIdentificador($llaveForaneaPartes[0])
+            . '.' . $this->delimitarIdentificador($llaveForaneaPartes[1])
         );
 
         $llavePrimaria = (
-            $this->_delimitarIdentificador($llavePrimariaPartes[0])
-            . '.' . $this->_delimitarIdentificador($llavePrimariaPartes[1])
+            $this->delimitarIdentificador($llavePrimariaPartes[0])
+            . '.' . $this->delimitarIdentificador($llavePrimariaPartes[1])
         );
 
         $this->_unir = $this->_unir
@@ -351,16 +351,16 @@ class ConstructorConsulta
         $llaveForaneaPartes = explode('.', $llaveForanea);
         $llavePrimariaPartes = explode('.', $llavePrimaria);
 
-        $tablaUnion = $this->_delimitarIdentificador($tablaUnion);
+        $tablaUnion = $this->delimitarIdentificador($tablaUnion);
 
         $llaveForanea = (
-            $this->_delimitarIdentificador($llaveForaneaPartes[0])
-            . '.' . $this->_delimitarIdentificador($llaveForaneaPartes[1])
+            $this->delimitarIdentificador($llaveForaneaPartes[0])
+            . '.' . $this->delimitarIdentificador($llaveForaneaPartes[1])
         );
 
         $llavePrimaria = (
-            $this->_delimitarIdentificador($llavePrimariaPartes[0])
-            . '.' . $this->_delimitarIdentificador($llavePrimariaPartes[1])
+            $this->delimitarIdentificador($llavePrimariaPartes[0])
+            . '.' . $this->delimitarIdentificador($llavePrimariaPartes[1])
         );
 
         $this->_unirDerecha = $this->_unirDerecha
@@ -394,16 +394,16 @@ class ConstructorConsulta
         $llaveForaneaPartes = explode('.', $llaveForanea);
         $llavePrimariaPartes = explode('.', $llavePrimaria);
 
-        $tablaUnion = $this->_delimitarIdentificador($tablaUnion);
+        $tablaUnion = $this->delimitarIdentificador($tablaUnion);
 
         $llaveForanea = (
-            $this->_delimitarIdentificador($llaveForaneaPartes[0])
-            . '.' . $this->_delimitarIdentificador($llaveForaneaPartes[1])
+            $this->delimitarIdentificador($llaveForaneaPartes[0])
+            . '.' . $this->delimitarIdentificador($llaveForaneaPartes[1])
         );
 
         $llavePrimaria = (
-            $this->_delimitarIdentificador($llavePrimariaPartes[0])
-            . '.' . $this->_delimitarIdentificador($llavePrimariaPartes[1])
+            $this->delimitarIdentificador($llavePrimariaPartes[0])
+            . '.' . $this->delimitarIdentificador($llavePrimariaPartes[1])
         );
 
         $this->_unirIzquierda = $this->_unirIzquierda
@@ -698,7 +698,7 @@ class ConstructorConsulta
     {
         $agrupaciones = is_array($grupos) ? implode(',', $grupos) : $grupos;
 
-        $grupo = $this->_delimitarIdentificador($agrupaciones);
+        $grupo = $this->delimitarIdentificador($agrupaciones);
 
         $this->_agrupar = 'group by ' . $grupo;
 
@@ -731,7 +731,7 @@ class ConstructorConsulta
     {
         $ordenaciones = is_array($ordenes) ? implode(',', $ordenes) : $ordenes;
 
-        $ordenaciones = $this->_delimitarIdentificador($ordenaciones);
+        $ordenaciones = $this->delimitarIdentificador($ordenaciones);
 
         $orden = 'order by ' . $ordenaciones . ' ' . $tipo;
 
@@ -756,8 +756,8 @@ class ConstructorConsulta
             'sqlite' => SQLite::obtenerCadenaLimite($cantidad, $inicio),
             'sqlsrv' => SQLServer::obtenerCadenaLimite(
                 $this->_ordenar,
-                $this->_delimitarIdentificador($this->_tabla)
-                . '.' . $this->_delimitarIdentificador(
+                $this->delimitarIdentificador($this->_tabla)
+                . '.' . $this->delimitarIdentificador(
                     $this->_propiedades['llavePrimaria']
                 ),
                 $cantidad, $inicio
@@ -885,10 +885,10 @@ class ConstructorConsulta
     public function contar($campo = '*')
     {
         $campo = !str_contains($campo, '*')
-            ? $this->_delimitarIdentificador($campo)
+            ? $this->delimitarIdentificador($campo)
             : $campo;
 
-        $tabla = $this->_delimitarIdentificador($this->_tabla);
+        $tabla = $this->delimitarIdentificador($this->_tabla);
 
         return intval(
             $this->_procesarConsultaSQL(
@@ -911,10 +911,10 @@ class ConstructorConsulta
     public function maximo($campo)
     {
         $campo = !str_contains($campo, '*')
-            ? $this->_delimitarIdentificador($campo)
+            ? $this->delimitarIdentificador($campo)
             : $campo;
 
-        $tabla = $this->_delimitarIdentificador($this->_tabla);
+        $tabla = $this->delimitarIdentificador($this->_tabla);
 
         return $this->_procesarConsultaSQL(
             'select max(' . $campo . ') as maximo
@@ -935,10 +935,10 @@ class ConstructorConsulta
     public function minimo($campo)
     {
         $campo = !str_contains($campo, '*')
-            ? $this->_delimitarIdentificador($campo)
+            ? $this->delimitarIdentificador($campo)
             : $campo;
 
-        $tabla = $this->_delimitarIdentificador($this->_tabla);
+        $tabla = $this->delimitarIdentificador($this->_tabla);
 
         return $this->_procesarConsultaSQL(
             'select min(' . $campo . ') as minimo
@@ -959,10 +959,10 @@ class ConstructorConsulta
     public function promedio($campo)
     {
         $campo = !str_contains($campo, '*')
-            ? $this->_delimitarIdentificador($campo)
+            ? $this->delimitarIdentificador($campo)
             : $campo;
 
-        $tabla = $this->_delimitarIdentificador($this->_tabla);
+        $tabla = $this->delimitarIdentificador($this->_tabla);
 
         return $this->_procesarConsultaSQL(
             'select avg(' . $campo . ') as promedio
@@ -983,10 +983,10 @@ class ConstructorConsulta
     public function suma($campo)
     {
         $campo = !str_contains($campo, '*')
-            ? $this->_delimitarIdentificador($campo)
+            ? $this->delimitarIdentificador($campo)
             : $campo;
 
-        $tabla = $this->_delimitarIdentificador($this->_tabla);
+        $tabla = $this->delimitarIdentificador($this->_tabla);
 
         return $this->_procesarConsultaSQL(
             'select sum(' . $campo . ') as suma
@@ -1028,10 +1028,10 @@ class ConstructorConsulta
     public function incrementar($campo, $incremento = 1)
     {
         $campo = !str_contains($campo, '*')
-            ? $this->_delimitarIdentificador($campo)
+            ? $this->delimitarIdentificador($campo)
             : $campo;
 
-        $tabla = $this->_delimitarIdentificador($this->_tabla);
+        $tabla = $this->delimitarIdentificador($this->_tabla);
 
         $resultado = $this->_procesarConsultaSQL(
             'update ' . $tabla
@@ -1064,10 +1064,10 @@ class ConstructorConsulta
     public function decrementar($campo, $decremento = 1)
     {
         $campo = !str_contains($campo, '*')
-            ? $this->_delimitarIdentificador($campo)
+            ? $this->delimitarIdentificador($campo)
             : $campo;
 
-        $tabla = $this->_delimitarIdentificador($this->_tabla);
+        $tabla = $this->delimitarIdentificador($this->_tabla);
 
         $resultado = $this->_procesarConsultaSQL(
             'update ' . $tabla
@@ -1108,7 +1108,7 @@ class ConstructorConsulta
             $llavePrimaria = $this->_propiedades['llavePrimaria'];
         }
 
-        $llavePrimaria = $this->_delimitarIdentificador($llavePrimaria);
+        $llavePrimaria = $this->delimitarIdentificador($llavePrimaria);
 
         $llavePrimaria = str_replace('"', '__COMILLA_DOBLE__', $llavePrimaria);
 
@@ -1142,7 +1142,7 @@ class ConstructorConsulta
      */
     public function insertar($registros = [])
     {
-        $tabla = $this->_delimitarIdentificador($this->_tabla);
+        $tabla = $this->delimitarIdentificador($this->_tabla);
 
         if (is_array($registros) && !empty($registros)) {
             $registros = array_is_list($registros) ? $registros : [$registros];
@@ -1155,7 +1155,7 @@ class ConstructorConsulta
                 )
             );
 
-            $campos = $this->_delimitarIdentificador(
+            $campos = $this->delimitarIdentificador(
                 $this->_obtenerCamposInsercionP($camposTabla)
             );
 
@@ -1193,7 +1193,7 @@ class ConstructorConsulta
         } else {
             $this->_configurarRegistroTiempo();
 
-            $campos = $this->_delimitarIdentificador(
+            $campos = $this->delimitarIdentificador(
                 $this->_obtenerCamposInsercion()
             );
 
@@ -1232,7 +1232,7 @@ class ConstructorConsulta
      */
     public function actualizar($registro = [])
     {
-        $tabla = $this->_delimitarIdentificador($this->_tabla);
+        $tabla = $this->delimitarIdentificador($this->_tabla);
 
         if (is_array($registro) && !empty($registro)) {
             $parametros = $this->_obtenerParametrosActualizacionP($registro);
@@ -1581,6 +1581,35 @@ class ConstructorConsulta
         return null;
     }
 
+    /**
+     * Mapea una estructura iterable y devuelve nuevos resultados.
+     *
+     * @param Closure $accion      accion
+     * @param string  $tipoRetorno tipoRetorno
+     *
+     * @return mixed|null
+     */
+    public function mapear($accion, $tipoRetorno = null)
+    {
+        if (!($accion instanceof Closure)) {
+            Error::mostrar(
+                Mensaje::$mensajes['INSTANCIA_CLOSURE_NO_DEFINIDA']
+            );
+        }
+
+        if (in_array($tipoRetorno, [PIPE::JSON, PIPE::SQL])) {
+            Error::mostrar(Mensaje::$mensajes['RETORNO_NO_SOPORTADO']);
+        }
+
+        $datos = $this->obtener($tipoRetorno);
+
+        foreach ($datos as $clave => $valor) {
+            $datos[$clave] = $accion($valor, $clave);
+        }
+
+        return $datos;
+    }
+
     // Fin métodos públicos.
 
     // Inicio métodos privados.
@@ -1797,18 +1826,18 @@ class ConstructorConsulta
                     $campoPartes = explode('.', $campo);
 
                     $campos[] = (
-                        $this->_delimitarIdentificador($campoPartes[0])
-                        . '.' . $this->_delimitarIdentificador($campoPartes[1])
+                        $this->delimitarIdentificador($campoPartes[0])
+                        . '.' . $this->delimitarIdentificador($campoPartes[1])
                     );
                 } else {
-                    $campos[] = $this->_delimitarIdentificador($campo);
+                    $campos[] = $this->delimitarIdentificador($campo);
                 }
             }
         }
 
         if (($tipoRetorno == PIPE::CLASE
             && !in_array(
-                $this->_delimitarIdentificador(
+                $this->delimitarIdentificador(
                     $this->_propiedades['llavePrimaria']
                 ), $campos
             )
@@ -1817,8 +1846,8 @@ class ConstructorConsulta
         ) {
             $tabla = $this->_alias ? $this->_alias : $this->_tabla;
 
-            $campos[] = $this->_delimitarIdentificador($tabla)
-                . '.' . $this->_delimitarIdentificador(
+            $campos[] = $this->delimitarIdentificador($tabla)
+                . '.' . $this->delimitarIdentificador(
                     $this->_propiedades['llavePrimaria']
                 );
         }
@@ -1830,13 +1859,13 @@ class ConstructorConsulta
         $condicion = $this->_verificarCampoEliminacionSuave()
             ? (
                 ($this->_condiciones ? 'and ' : ' where ')
-                . $this->_delimitarIdentificador($this->_propiedades['eliminadoEn'])
+                . $this->delimitarIdentificador($this->_propiedades['eliminadoEn'])
                  . ' is null'
             ) : '';
 
         $sql = 'select ' . $this->_distinto
             . ' ' . $campos
-            . ' from ' . $this->_delimitarIdentificador($this->_tabla)
+            . ' from ' . $this->delimitarIdentificador($this->_tabla)
             . ' ' . $alias
             . ' ' . $this->_unir
             . ' ' . $this->_unirDerecha
@@ -2719,7 +2748,7 @@ class ConstructorConsulta
                 $valor = 'null';
             }
 
-            $campo = $this->_delimitarIdentificador($campo);
+            $campo = $this->delimitarIdentificador($campo);
 
             $parametros .= $campo . ' = ' . $valor . ',';
         }
@@ -2771,7 +2800,7 @@ class ConstructorConsulta
         $parametros = '';
 
         foreach ($valoresPivote as $clave => $valor) {
-            $clave = $this->_delimitarIdentificador($clave);
+            $clave = $this->delimitarIdentificador($clave);
 
             if (is_numeric($valor) || is_string($valor) || is_null($valor)) {
                 $parametros = is_null($valor)
@@ -2905,7 +2934,7 @@ class ConstructorConsulta
 
             $propiedades = explode('->', $campo);
 
-            $campo = $this->_delimitarIdentificador(
+            $campo = $this->delimitarIdentificador(
                 array_shift($propiedades)
             );
 
@@ -2952,7 +2981,7 @@ class ConstructorConsulta
                 $operador = '=';
             }
 
-            $campo = $this->_delimitarIdentificador($campo);
+            $campo = $this->delimitarIdentificador($campo);
 
             if (isset($this->condicionesAgrupadas)) {
                 $operadorLogico = empty($this->condicionesAgrupadas)
@@ -2986,7 +3015,7 @@ class ConstructorConsulta
                         $operador = '=';
                     }
 
-                    $valor[0] = $this->_delimitarIdentificador($valor[0]);
+                    $valor[0] = $this->delimitarIdentificador($valor[0]);
 
                     if (isset($this->condicionesAgrupadas)) {
                         $operadorLogico = empty($this->condicionesAgrupadas)
@@ -3015,7 +3044,7 @@ class ConstructorConsulta
             }
         } elseif (is_array($campo) && !array_is_list($campo)) {
             foreach ($campo as $clave => $valor) {
-                $clave = $this->_delimitarIdentificador($clave);
+                $clave = $this->delimitarIdentificador($clave);
 
                 if (isset($this->condicionesAgrupadas)) {
                     $operadorLogico = empty($this->condicionesAgrupadas)
@@ -3095,7 +3124,7 @@ class ConstructorConsulta
         $operadorNegacion = in_array($tipo, ['DONDE_NO', 'O_DONDE_NO'])
             ? $esquemaLogico[2] : '';
 
-        $campo = $this->_delimitarIdentificador($campo);
+        $campo = $this->delimitarIdentificador($campo);
 
         if (isset($this->condicionesAgrupadas)) {
             $operadorLogico = empty($this->condicionesAgrupadas)
@@ -3151,7 +3180,7 @@ class ConstructorConsulta
         $operadorNegacion = in_array($tipo, ['DONDE_NO', 'O_DONDE_NO'])
             ? $esquemaLogico[2] : '';
 
-        $campo = $this->_delimitarIdentificador($campo);
+        $campo = $this->delimitarIdentificador($campo);
 
         if (isset($this->condicionesAgrupadas)) {
             $operadorLogico = empty($this->condicionesAgrupadas)
@@ -3202,7 +3231,7 @@ class ConstructorConsulta
         $operadorNegacion = in_array($tipo, ['DONDE_NO', 'O_DONDE_NO'])
             ? $esquemaLogico[2] : '';
 
-        $campo = $this->_delimitarIdentificador($campo);
+        $campo = $this->delimitarIdentificador($campo);
 
         if (isset($this->condicionesAgrupadas)) {
             $operadorLogico = empty($this->condicionesAgrupadas)
@@ -3254,8 +3283,8 @@ class ConstructorConsulta
                 $operador = '=';
             }
 
-            $columna1 = $this->_delimitarIdentificador($columna1);
-            $columna2 = $this->_delimitarIdentificador($columna2);
+            $columna1 = $this->delimitarIdentificador($columna1);
+            $columna2 = $this->delimitarIdentificador($columna2);
 
             if (isset($this->condicionesAgrupadas)) {
                 $operadorLogico = empty($this->condicionesAgrupadas)
@@ -3289,8 +3318,8 @@ class ConstructorConsulta
                         $operador = '=';
                     }
 
-                    $valor[0] = $this->_delimitarIdentificador($valor[0]);
-                    $columna2 = $this->_delimitarIdentificador($columna2);
+                    $valor[0] = $this->delimitarIdentificador($valor[0]);
+                    $columna2 = $this->delimitarIdentificador($columna2);
 
                     if (isset($this->condicionesAgrupadas)) {
                         $operadorLogico = empty($this->condicionesAgrupadas)
@@ -3317,7 +3346,7 @@ class ConstructorConsulta
             }
         } elseif (is_array($columna1) && !array_is_list($columna1)) {
             foreach ($columna1 as $clave => $valor) {
-                $clave = $this->_delimitarIdentificador($clave);
+                $clave = $this->delimitarIdentificador($clave);
 
                 if (isset($this->condicionesAgrupadas)) {
                     $operadorLogico = empty($this->condicionesAgrupadas)
@@ -3344,37 +3373,6 @@ class ConstructorConsulta
         }
 
         return $this;
-    }
-
-    /**
-     * Delimita nombres de campos o tablas
-     * para ser escapados según el motor de base de datos.
-     *
-     * @param string $identificador identificador
-     * 
-     * @return string
-     */
-    private function _delimitarIdentificador($identificador)
-    {
-        $identificador = explode(',', $identificador);
-
-        $identificadorPivote = [];
-
-        $controlador = Configuracion::config('BD_CONTROLADOR');
-
-        foreach ($identificador as $valor) {
-            if ($controlador == 'mysql') {
-                $identificadorPivote[] = '`' . $valor . '`';
-            } elseif ($controlador == 'pgsql') {
-                $identificadorPivote[] = '"' . $valor . '"';
-            } elseif ($controlador == 'sqlite') {
-                $identificadorPivote[] = '"' . $valor . '"';
-            } elseif ($controlador == 'sqlsrv') {
-                $identificadorPivote[] = '[' . $valor . ']';
-            }
-        }
-        
-        return implode(',', $identificadorPivote);
     }
 
     // Fin métodos privados.

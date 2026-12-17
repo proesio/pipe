@@ -8,12 +8,14 @@
  * @author    Juan Felipe Valencia Murillo  <juanfe0245@gmail.com>
  * @copyright 2018 - presente  Juan Felipe Valencia Murillo
  * @license   https://opensource.org/licenses/MIT  MIT License
- * @version   GIT:  8.1.0
+ * @version   GIT:  8.2.0
  * @link      https://pipe.proes.io
  * @since     Fecha inicio de creación del proyecto  2018-09-13
  */
 
 namespace PIPE\Rasgos;
+
+use PIPE\Configuracion;
 
 trait Encadenable
 {
@@ -146,5 +148,36 @@ trait Encadenable
         $cadena = str_replace('__INPENDIENTE37812__', $nuevo, $cadena);
 
         return $cadena;
+    }
+
+    /**
+     * Delimita nombres de campos o tablas
+     * para ser escapados según el motor de base de datos.
+     *
+     * @param string $identificador identificador
+     *
+     * @return string
+     */
+    public function delimitarIdentificador($identificador)
+    {
+        $identificador = explode(',', $identificador);
+
+        $identificadorPivote = [];
+
+        $controlador = Configuracion::config('BD_CONTROLADOR');
+
+        foreach ($identificador as $valor) {
+            if ($controlador == 'mysql') {
+                $identificadorPivote[] = '`' . $valor . '`';
+            } elseif ($controlador == 'pgsql') {
+                $identificadorPivote[] = '"' . $valor . '"';
+            } elseif ($controlador == 'sqlite') {
+                $identificadorPivote[] = '"' . $valor . '"';
+            } elseif ($controlador == 'sqlsrv') {
+                $identificadorPivote[] = '[' . $valor . ']';
+            }
+        }
+
+        return implode(',', $identificadorPivote);
     }
 }

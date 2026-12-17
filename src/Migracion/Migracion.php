@@ -8,7 +8,7 @@
  * @author    Juan Felipe Valencia Murillo  <juanfe0245@gmail.com>
  * @copyright 2018 - presente  Juan Felipe Valencia Murillo
  * @license   https://opensource.org/licenses/MIT  MIT License
- * @version   GIT:  8.1.0
+ * @version   GIT:  8.2.0
  * @link      https://pipe.proes.io
  * @since     Fecha inicio de creación del proyecto  2018-09-13
  */
@@ -24,11 +24,14 @@ use PIPE\Configuracion;
 use PIPE\Conectores\MySQL;
 use PIPE\Conectores\SQLite;
 use PIPE\Migracion\Atributo;
+use PIPE\Rasgos\Encadenable;
 use PIPE\Conectores\SQLServer;
 use PIPE\Conectores\PostgreSQL;
 
 class Migracion
 {
+    use Encadenable;
+
     /**
      * Nombre de la tabla.
      *
@@ -85,6 +88,10 @@ class Migracion
 
         $self->_tabla = is_array($tabla) ? $tabla : [$tabla];
 
+        $self->_tabla = array_map(
+            fn ($valor) => $self->delimitarIdentificador($valor), $self->_tabla
+        );
+
         return $self;
     }
 
@@ -97,6 +104,8 @@ class Migracion
      */
     public function restriccion($nombre)
     {
+        $nombre = $this->delimitarIdentificador($nombre);
+
         $this->_sentencia .= 'constraint ' . $nombre . ' ';
 
         return $this;
@@ -111,7 +120,13 @@ class Migracion
      */
     public function llavePrimaria($campo)
     {
+
         $campo = is_array($campo) ? $campo : [$campo];
+
+        $campo = array_map(
+            fn ($valor) => $this->delimitarIdentificador($valor), $campo
+        );
+
         $campo = implode(',', $campo);
 
         $this->_sentencia .= 'primary key (' . $campo . '), ';
@@ -135,6 +150,10 @@ class Migracion
         $alActualizar = Atributo::NO_ACCION,
         $alEliminar = Atributo::NO_ACCION
     ) {
+        $llaveForanea = $this->delimitarIdentificador($llaveForanea);
+        $tablaPrimaria = $this->delimitarIdentificador($tablaPrimaria);
+        $llavePrimaria = $this->delimitarIdentificador($llavePrimaria);
+
         $alActualizar = (
                 $alActualizar ? ' on update ' . $alActualizar . ' ' : ''
         );
@@ -1269,6 +1288,11 @@ class Migracion
     {
         try {
             $campo = is_array($campo) ? $campo : [$campo];
+
+            $campo = array_map(
+                fn ($valor) => $this->delimitarIdentificador($valor), $campo
+            );
+
             $campo = implode(',', $campo);
 
             $pdo = Conexion::$conexion;
@@ -1277,6 +1301,10 @@ class Migracion
 
                 $nombre = (
                     $nombre ?? 'indice_' . str_replace(',', '_', $campo)
+                );
+
+                $nombre = $this->delimitarIdentificador(
+                    preg_replace('/[`"\[\]]/', '', $nombre)
                 );
 
                 $pdo->exec(
@@ -1306,6 +1334,11 @@ class Migracion
     {
         try {
             $campo = is_array($campo) ? $campo : [$campo];
+
+            $campo = array_map(
+                fn ($valor) => $this->delimitarIdentificador($valor), $campo
+            );
+
             $campo = implode(',', $campo);
 
             $pdo = Conexion::$conexion;
@@ -1314,6 +1347,10 @@ class Migracion
 
                 $nombre = (
                     $nombre ?? 'indice_unico_' . str_replace(',', '_', $campo)
+                );
+
+                $nombre = $this->delimitarIdentificador(
+                    preg_replace('/[`"\[\]]/', '', $nombre)
                 );
 
                 $pdo->exec(
@@ -1341,6 +1378,8 @@ class Migracion
      */
     public function borrarIndice($nombre)
     {
+        $nombre = $this->delimitarIdentificador($nombre);
+
         try {
             $pdo = Conexion::$conexion;
 
@@ -1356,7 +1395,7 @@ class Migracion
                 };
 
                 $pdo->exec($sql ?? '');
-            }    
+            }
         } catch (PDOException $e) {
             Error::mostrar(
                 $e->errorInfo[0]
@@ -1379,6 +1418,8 @@ class Migracion
      */
     public function borrarRestriccion($nombre, $siExiste = false, $cascada = false)
     {
+        $nombre = $this->delimitarIdentificador($nombre);
+
         try {
             $pdo = Conexion::$conexion;
 
@@ -1415,9 +1456,18 @@ class Migracion
     {
         try {
             $campo = is_array($campo) ? $campo : [$campo];
+
+            $campo = array_map(
+                fn ($valor) => $this->delimitarIdentificador($valor), $campo
+            );
+
             $campo = implode(',', $campo);
 
             $pdo = Conexion::$conexion;
+
+            if ($nombre) {
+                $nombre = $this->delimitarIdentificador($nombre);
+            }
 
             $nombre = $nombre ? ' constraint ' . $nombre . ' ' : ' ';
 
@@ -1479,6 +1529,11 @@ class Migracion
         $nombre, $alActualizar = Atributo::NO_ACCION,
         $alEliminar = Atributo::NO_ACCION
     ) {
+        $llaveForanea = $this->delimitarIdentificador($llaveForanea);
+        $tablaPrimaria = $this->delimitarIdentificador($tablaPrimaria);
+        $llavePrimaria = $this->delimitarIdentificador($llavePrimaria);
+        $nombre = $this->delimitarIdentificador($nombre);
+
         try {
             $pdo = Conexion::$conexion;
 
@@ -1520,6 +1575,8 @@ class Migracion
      */
     public function borrarLlaveForanea($nombre)
     {
+        $nombre = $this->delimitarIdentificador($nombre);
+
         try {
             $pdo = Conexion::$conexion;
 
@@ -1551,6 +1608,8 @@ class Migracion
     public function crearCampo(
         $nombre, $tipo, $atributo = null, $longitud = 255, $despuesDe = null
     ) {
+        $nombre = $this->delimitarIdentificador($nombre);
+
         try {
             $pdo = Conexion::$conexion;
 
@@ -1588,7 +1647,7 @@ class Migracion
             if ($despuesDe === true) {
                 $despuesDe = 'first';
             } elseif (is_string($despuesDe)) {
-                $despuesDe = 'after ' . $despuesDe;
+                $despuesDe = 'after ' . $this->delimitarIdentificador($despuesDe);
             } else {
                 $despuesDe = '';
             }
@@ -1627,6 +1686,9 @@ class Migracion
     public function cambiarCampo(
         $nombreActual, $nombreNuevo, $tipo, $atributo = null, $longitud = null
     ) {
+        $nombreActual = $this->delimitarIdentificador($nombreActual);
+        $nombreNuevo = $this->delimitarIdentificador($nombreNuevo);
+
         try {
             $pdo = Conexion::$conexion;
 
@@ -1699,6 +1761,8 @@ class Migracion
      */
     public function borrarCampo($nombre)
     {
+        $nombre = $this->delimitarIdentificador($nombre);
+
         try {
             $pdo = Conexion::$conexion;
 
@@ -1760,7 +1824,9 @@ class Migracion
                 ? '(' . implode(',', $longitud) . ')' : ''
         );
 
-        $sentencia = $nombre . ' ' . $tipo.$longitud . ' ';
+        $nombre = $this->delimitarIdentificador($nombre);
+
+        $sentencia = $nombre . ' ' . $tipo . $longitud . ' ';
 
         if ($atributo) {
             $sentencia .= $atributo->obtenerSentencia() . ' ';

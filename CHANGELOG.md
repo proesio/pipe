@@ -2,6 +2,12 @@
 
 Todos los cambios notables en este proyecto se documentarán en este archivo.
 
+## [v8.2.0](https://github.com/proesio/pipe/compare/v8.1.0...v8.2.0) - 2026-12-16
+
+- Implementación de método `mapear` en la clase `PIPE\ConstructorConsulta`.
+- Implementación de delimitadores para escapar los identificadores de los motores de bases de datos en la clase `PIPE\Migracion\Migracion`.
+- Solución de error al momento de asignar valor nulo en el método `conexion` de la clase `PIPE\PIPE`.
+
 ## [v8.1.0](https://github.com/proesio/pipe/compare/v8.0.0...v8.1.0) - 2026-12-10
 
 - Implementación de delimitadores para escapar los identificadores de los motores de bases de datos.
